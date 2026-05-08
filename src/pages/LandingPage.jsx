@@ -1,130 +1,129 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
-import MainLayout from '../components/layout/MainLayout';
-import { BarChart3, Users, Zap } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import StreamingNavbar from '../components/layout/StreamingNavbar';
+import StreamingSidebar from '../components/layout/StreamingSidebar';
+import StreamingHero from '../components/sections/StreamingHero';
+import PollScrollRow from '../components/ui/PollScrollRow';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useGSAP } from '@gsap/react';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const LandingPage = () => {
+  const mainRef = useRef(null);
+
+  const featuredPoll = {
+    title: "Who will win the presidential election?",
+    description: "The most anticipated political event of the year. Join thousands of voters in predicting the outcome of the upcoming elections.",
+    heroImage: "https://images.unsplash.com/photo-1540910419892-4a36d2c3266c?q=80&w=2000&auto=format&fit=crop",
+    voteCount: "125.4k"
+  };
+
+  const pollCategories = [
+    {
+      title: "Trending Polls",
+      polls: [
+        { id: 1, title: "Best Movie of 2024?", creator: "CinemaLover", isTrending: true, thumbnail: "https://images.unsplash.com/photo-1536440136628-849c177e76a1?q=80&w=800" },
+        { id: 2, title: "Next Tech Revolution?", creator: "TechGuru", isTrending: true, thumbnail: "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=800" },
+        { id: 3, title: "Favorite Programming Language?", creator: "DevDaily", isTrending: true, thumbnail: "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?q=80&w=800" },
+        { id: 4, title: "Remote vs Office?", creator: "WorkLife", isTrending: true, thumbnail: "https://images.unsplash.com/photo-1586281380349-632531db7ed4?q=80&w=800" },
+        { id: 5, title: "AI: Hero or Villain?", creator: "FutureMind", isTrending: true, thumbnail: "https://images.unsplash.com/photo-1677442136019-21780ecad995?q=80&w=800" },
+        { id: 6, title: "Best Pizza Topping?", creator: "Foodie", isTrending: true, thumbnail: "https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=800" },
+      ]
+    },
+    {
+      title: "New Polls",
+      polls: [
+        { id: 7, title: "iPhone 16 vs S24 Ultra?", creator: "GadgetBox", thumbnail: "https://images.unsplash.com/photo-1556656793-062ff9878273?q=80&w=800" },
+        { id: 8, title: "Space X to Mars by 2030?", creator: "SpaceXFan", thumbnail: "https://images.unsplash.com/photo-1517976487492-5750f3195933?q=80&w=800" },
+        { id: 9, title: "Electric Cars Future?", creator: "EcoDriver", thumbnail: "https://images.unsplash.com/photo-1593941707882-a5bba14938c7?q=80&w=800" },
+        { id: 10, title: "Crypto: Buy or Sell?", creator: "CoinMaster", thumbnail: "https://images.unsplash.com/photo-1518546305927-5a555bb7020d?q=80&w=800" },
+        { id: 11, title: "Best Coffee Chain?", creator: "CaffeineFix", thumbnail: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=800" },
+        { id: 12, title: "Marvel vs DC?", creator: "ComicNerd", thumbnail: "https://images.unsplash.com/photo-1612036782180-6f0b6cd846fe?q=80&w=800" },
+      ]
+    },
+    {
+      title: "Popular Polls",
+      polls: [
+        { id: 13, title: "Messi vs Ronaldo?", creator: "SportsCenter", thumbnail: "https://images.unsplash.com/photo-1508098682722-e99c43a406b2?q=80&w=800" },
+        { id: 14, title: "Best Vacation Spot?", creator: "TravelBee", thumbnail: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=800" },
+        { id: 15, title: "Night Owl vs Early Bird?", creator: "DailyLife", thumbnail: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=800" },
+        { id: 16, title: "Summer vs Winter?", creator: "SeasonPass", thumbnail: "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?q=80&w=800" },
+        { id: 17, title: "Android vs iOS?", creator: "PhoneArena", thumbnail: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=800" },
+        { id: 18, title: "Dogs vs Cats?", creator: "PetPals", thumbnail: "https://images.unsplash.com/photo-1543466835-00a7907e9de1?q=80&w=800" },
+      ]
+    }
+  ];
+
+  useGSAP(() => {
+    // Hero Animations
+    gsap.to(".gsap-hero-content", {
+      opacity: 1,
+      visibility: "visible",
+      duration: 0.1
+    });
+
+    gsap.from(".gsap-hero-content > *", {
+      opacity: 0,
+      y: 30,
+      duration: 1,
+      stagger: 0.2,
+      ease: "power3.out"
+    });
+
+    // Row Animations on Scroll
+    const rows = gsap.utils.toArray(".gsap-row");
+    rows.forEach((row) => {
+      gsap.from(row, {
+        scrollTrigger: {
+          trigger: row,
+          start: "top 85%",
+          toggleActions: "play none none none"
+        },
+        opacity: 0,
+        y: 50,
+        duration: 1,
+        ease: "power2.out"
+      });
+    });
+  }, { scope: mainRef });
+
   return (
-    <MainLayout>
-      {/* Hero Section */}
-      <section className="bg-light-section py-5 py-lg-6 text-center">
-        <div className="container py-5">
-          <div className="row justify-content-center">
-            <div className="col-12 col-md-10 col-lg-8">
-              <h1 className="display-4 fw-bold text-primary-custom mb-4" style={{ letterSpacing: '-1px' }}>
-                The future of decisions starts here.
-              </h1>
-              <p className="lead text-muted mb-5 px-md-5">
-                Create polls, gather opinions, and make smarter decisions with Pollify. The fastest way to know what people really think.
-              </p>
-              <div className="d-flex flex-column flex-sm-row justify-content-center gap-3">
-                <Link to="/create-poll" className="btn btn-primary-custom btn-lg px-5 rounded-pill">
-                  Create Poll
-                </Link>
-                <Link to="/explore" className="btn btn-outline-secondary btn-lg px-5 rounded-pill bg-white">
-                  Explore Polls
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+    <div className="bg-main min-vh-100 font-sans selection-bg-primary" style={{ backgroundColor: '#0B0F19', color: 'white' }} ref={mainRef}>
+      <StreamingNavbar />
 
-      {/* Features Section */}
-      <section className="py-5">
-        <div className="container py-5">
-          <div className="row g-4 text-center">
-            <div className="col-12 col-md-4">
-              <div className="card-custom h-100 border-0">
-                <div className="d-inline-flex bg-light p-3 rounded-circle text-primary-custom mb-4">
-                  <Zap size={32} />
-                </div>
-                <h4 className="fw-bold mb-3">Lightning Fast</h4>
-                <p className="text-muted">Create a poll in seconds and share it instantly across all your networks.</p>
-              </div>
-            </div>
-            <div className="col-12 col-md-4">
-              <div className="card-custom h-100 border-0">
-                <div className="d-inline-flex bg-light p-3 rounded-circle text-primary-custom mb-4">
-                  <Users size={32} />
-                </div>
-                <h4 className="fw-bold mb-3">Engage Audiences</h4>
-                <p className="text-muted">Reach your audience where they are and gather meaningful insights effortlessly.</p>
-              </div>
-            </div>
-            <div className="col-12 col-md-4">
-              <div className="card-custom h-100 border-0">
-                <div className="d-inline-flex bg-light p-3 rounded-circle text-primary-custom mb-4">
-                  <BarChart3 size={32} />
-                </div>
-                <h4 className="fw-bold mb-3">Real-time Analytics</h4>
-                <p className="text-muted">Watch the results come in live with beautiful, easy-to-understand charts.</p>
-              </div>
-            </div>
-          </div>
+      <main className="pb-5">
+        <div className="gsap-hero-content" style={{ opacity: 0, visibility: 'hidden' }}>
+          <StreamingHero featuredPoll={featuredPoll} />
         </div>
-      </section>
 
-      {/* How it Works Section */}
-      <section className="py-5 bg-light-section">
-        <div className="container py-5">
-          <div className="text-center mb-5">
-            <h2 className="fw-bold">How it Works</h2>
-            <p className="text-muted">Three simple steps to better decisions.</p>
-          </div>
-          <div className="row align-items-center g-5">
-            <div className="col-12 col-md-6 order-2 order-md-1">
-              <div className="card-custom border-0 bg-white p-5 text-center">
-                <img src="https://api.dicebear.com/7.x/shapes/svg?seed=pollify&backgroundColor=2F2FE4" alt="Illustration" className="img-fluid rounded" style={{ maxWidth: '300px' }} />
-              </div>
+        <div className="position-relative z-index-20" style={{ marginTop: '-100px' }}>
+          {pollCategories.map((category, idx) => (
+            <div key={idx} className="gsap-row">
+              <PollScrollRow title={category.title} polls={category.polls} />
             </div>
-            <div className="col-12 col-md-6 order-1 order-md-2">
-              <div className="d-flex mb-4">
-                <div className="flex-shrink-0">
-                  <div className="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center fw-bold" style={{ width: '40px', height: '40px', backgroundColor: 'var(--primary-color) !important' }}>1</div>
-                </div>
-                <div className="ms-3">
-                  <h5 className="fw-bold mb-1">Create your poll</h5>
-                  <p className="text-muted">Write your question and add options.</p>
-                </div>
-              </div>
-              <div className="d-flex mb-4">
-                <div className="flex-shrink-0">
-                  <div className="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center fw-bold" style={{ width: '40px', height: '40px', backgroundColor: 'var(--primary-color) !important' }}>2</div>
-                </div>
-                <div className="ms-3">
-                  <h5 className="fw-bold mb-1">Share with everyone</h5>
-                  <p className="text-muted">Send the link to your friends, family, or followers.</p>
-                </div>
-              </div>
-              <div className="d-flex">
-                <div className="flex-shrink-0">
-                  <div className="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center fw-bold" style={{ width: '40px', height: '40px', backgroundColor: 'var(--primary-color) !important' }}>3</div>
-                </div>
-                <div className="ms-3">
-                  <h5 className="fw-bold mb-1">Analyze the results</h5>
-                  <p className="text-muted">Watch the votes roll in and view detailed analytics.</p>
-                </div>
-              </div>
-            </div>
-          </div>
+          ))}
         </div>
-      </section>
 
-      {/* CTA Section */}
-      <section className="py-5 text-center">
-        <div className="container py-5">
-          <div className="card-custom bg-primary text-white border-0 py-5" style={{ backgroundColor: 'var(--primary-color) !important' }}>
-            <h2 className="fw-bold mb-3 text-white">Ready to make a decision?</h2>
-            <p className="mb-4 text-white-50">Join thousands of users who trust Pollify.</p>
-            <Link to="/register" className="btn btn-light btn-lg px-5 rounded-pill fw-bold text-primary-custom">
-              Get Started for Free
-            </Link>
+        {/* Footer info */}
+        <footer className="mt-5 px-4 px-lg-5 py-5 border-top border-secondary d-flex flex-column flex-md-row align-items-center justify-content-between gap-4 text-secondary">
+          <div className="d-flex align-items-center gap-2">
+            <div className="rounded d-flex align-items-center justify-content-center" style={{ width: '24px', height: '24px', backgroundColor: '#2F2FE4' }}>
+              <span className="text-white fw-black small">P</span>
+            </div>
+            <span className="text-white fw-black fs-5">Pollify</span>
           </div>
-        </div>
-      </section>
-    </MainLayout>
+          <p className="small m-0">© 2026 Pollify Streaming. Inspired by Netflix & MovieBox.</p>
+          <div className="d-flex gap-4 small">
+            <a href="#" className="text-secondary text-decoration-none hover-white">Privacy Policy</a>
+            <a href="#" className="text-secondary text-decoration-none hover-white">Terms of Service</a>
+            <a href="#" className="text-secondary text-decoration-none hover-white">Help Center</a>
+          </div>
+        </footer>
+      </main>
+    </div>
   );
 };
+;
 
 export default LandingPage;

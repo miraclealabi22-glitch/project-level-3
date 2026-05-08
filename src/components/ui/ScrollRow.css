@@ -1,0 +1,31 @@
+/* Scroll row specific styles are handled in index.css
+   This file provides component-specific enhancements */
+
+/* Enhanced arrow button styling */
+.scroll-arrow-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.scroll-arrow-btn:hover {
+  color: var(--highlight-accent-hover);
+}
+
+.scroll-row-items {
+  /* Enable smooth scrolling */
+  scroll-behavior: smooth;
+}
+
+/* Mouse wheel support for scrolling */
+@supports (scroll-behavior: smooth) {
+  .scroll-row-items {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (max-width: 768px) {
+  .scroll-row-container {
+    padding: 2rem 0;
+  }
+}

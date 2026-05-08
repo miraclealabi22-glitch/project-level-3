@@ -4,7 +4,7 @@ import Footer from '../common/Footer';
 
 const MainLayout = ({ children }) => {
   return (
-    <div className="d-flex flex-column min-vh-100 bg-white">
+    <div className="d-flex flex-column min-vh-100 bg-primary-dark">
       <Navbar />
       <main className="flex-grow-1">
         {children}

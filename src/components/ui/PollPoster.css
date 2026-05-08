@@ -1,0 +1,29 @@
+/* This CSS is already defined in index.css
+   These imports ensure the styles are available in the component
+   and can be extended if needed */
+
+/* Additional hover effects for poll posters */
+.poll-poster:active {
+  transform: scale(1.08);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .poll-poster {
+    width: 160px;
+  }
+
+  .poll-poster:hover {
+    transform: scale(1.08) translateY(-8px);
+  }
+}
+
+@media (max-width: 576px) {
+  .poll-poster {
+    width: 140px;
+  }
+
+  .poll-poster:hover {
+    transform: scale(1.05) translateY(-6px);
+  }
+}

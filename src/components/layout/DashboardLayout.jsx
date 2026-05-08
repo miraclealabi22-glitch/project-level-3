@@ -4,11 +4,11 @@ import Sidebar from '../common/Sidebar';
 
 const DashboardLayout = ({ children }) => {
   return (
-    <div className="d-flex flex-column min-vh-100 bg-light-section">
+    <div className="d-flex flex-column min-vh-100 bg-secondary-dark">
       <Navbar />
       <div className="d-flex flex-grow-1">
         <Sidebar />
-        <main className="flex-grow-1 p-4" style={{ backgroundColor: 'var(--bg-light)' }}>
+        <main className="flex-grow-1 p-4 bg-secondary-dark">
           {children}
         </main>
       </div>

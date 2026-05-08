@@ -1,0 +1,36 @@
+.navbar-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--navbar-height);
+  padding: 0 2rem;
+  gap: 2rem;
+}
+
+.search-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+}
+
+.search-icon {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-secondary);
+  pointer-events: none;
+}
+
+@media (max-width: 991px) {
+  .navbar-content {
+    padding: 0 1.5rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .navbar-content {
+    padding: 0 1rem;
+    gap: 1rem;
+  }
+}

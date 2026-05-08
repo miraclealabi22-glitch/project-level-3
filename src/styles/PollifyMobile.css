@@ -1,0 +1,298 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg-color: #0E0E10;
+  --card-bg: #18181B;
+  --card-dark: #121214;
+  --primary: #2F2FE4;
+  --accent: #00E701;
+  --text-white: #FFFFFF;
+  --text-grey: #71717A;
+  --radius-xl: 32px;
+  --radius-lg: 24px;
+}
+
+.pollify-mobile-container {
+  min-height: 100vh;
+  background-color: var(--bg-color);
+  color: var(--text-white);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  display: flex;
+  justify-content: center;
+  overflow-x: hidden;
+}
+
+.mobile-frame {
+  width: 100%;
+  max-width: 414px;
+  padding: 20px 20px 100px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Header */
+.top-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+}
+
+.back-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--card-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.header-title {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* Notification Card Style (Blue Card) */
+.notif-card {
+  background: var(--primary);
+  border-radius: var(--radius-xl);
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.notif-card::before {
+  content: '';
+  position: absolute;
+  top: -50px;
+  right: -50px;
+  width: 150px;
+  height: 150px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+}
+
+.user-tag {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.2);
+  width: fit-content;
+  padding: 4px 12px;
+  border-radius: 100px;
+  margin-bottom: 16px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.notif-title {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  line-height: 1.2;
+}
+
+.notif-time {
+  font-size: 11px;
+  opacity: 0.7;
+  margin-bottom: 24px;
+  display: block;
+}
+
+.tap-btn {
+  background: rgba(255, 255, 255, 0.15);
+  border: none;
+  color: white;
+  width: 100%;
+  padding: 16px;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 14px;
+  backdrop-filter: blur(10px);
+}
+
+/* Poll Detail Card */
+.detail-card {
+  background: var(--card-bg);
+  border-radius: var(--radius-xl);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.detail-image-box {
+  width: 100%;
+  height: 260px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.detail-image-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.detail-question {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+/* Stacked Vote Bars */
+.vote-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.vote-bar {
+  height: 64px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  font-weight: 700;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.vote-bar.blue { background: var(--primary); }
+.vote-bar.grey { background: var(--card-dark); border: 1px solid rgba(255,255,255,0.05); }
+.vote-bar.green { background: var(--accent); color: #000; }
+
+.vote-label {
+  flex: 1;
+  z-index: 2;
+}
+
+.vote-count {
+  font-size: 12px;
+  opacity: 0.6;
+  z-index: 2;
+}
+
+/* Stats Row */
+.stats-row {
+  display: flex;
+  gap: 16px;
+}
+
+.stat-box {
+  flex: 1;
+  background: var(--primary);
+  border-radius: 24px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.stat-label {
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 0.8;
+}
+
+.stat-value {
+  font-size: 24px;
+  font-weight: 800;
+}
+
+/* Voters List */
+.voters-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.section-title {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.view-all {
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.voter-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.voter-img {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--card-bg);
+}
+
+.voter-info {
+  flex: 1;
+}
+
+.voter-name {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.voter-status {
+  font-size: 12px;
+  color: var(--text-grey);
+}
+
+/* Bottom Nav Refined */
+.nav-bar {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  max-width: 414px;
+  height: 80px;
+  background: var(--bg-color);
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding-bottom: 20px;
+}
+
+.nav-btn {
+  position: relative;
+  color: var(--text-grey);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.nav-btn.active {
+  color: white;
+}
+
+.nav-dot {
+  width: 4px;
+  height: 4px;
+  background: var(--accent);
+  border-radius: 50%;
+  position: absolute;
+  bottom: -10px;
+}
